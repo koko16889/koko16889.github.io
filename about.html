@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於我</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  video {
+    max-width: 100vw;
+    max-height: 100vh;
+    pointer-events: none; /* 避免滑鼠移上去或誤觸 */
+  }
+</style>
+</head>
+<body>
+
+<video
+  id="v"
+  src="image/autonomonaweb_pindown.io_1797473730.mp4"
+  autoplay
+  loop
+  playsinline>
+</video>
+
+<script>
+  const v = document.getElementById('v');
+  // 嘗試直接有聲音自動播放
+  v.play().catch(() => {
+    // 如果瀏覽器擋掉有聲自動播放，就先靜音播放，點一下畫面立刻開聲音
+    v.muted = true;
+    v.play();
+    window.addEventListener('click', () => {
+      v.muted = false;
+      v.play();
+    }, { once: true });
+  });
+</script>
+
+</body>
+</html>
