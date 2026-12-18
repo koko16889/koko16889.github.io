@@ -518,6 +518,154 @@ body.is-ready .section.in .section-inner { opacity: 1; transform: none; }
   .section { padding: 6rem 6vw 4rem; }
 }
 
+/* ABOUT 送星星互動區 */
+  .about-star {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  .about-star-text {
+    margin: 0;
+    color: var(--dim);
+    font-size: .96rem;
+    letter-spacing: .04em;
+  }
+  .star-btn {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(57, 197, 187, .55);
+    background: rgba(10, 22, 42, .68);
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .star-btn:hover {
+    border-color: #ffd966;
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(255, 217, 102, .4);
+  }
+  .star-btn .star-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+    color: rgba(246, 251, 250, .75);
+    transition: color .2s ease;
+  }
+  .star-btn.starred {
+    border-color: #ffd966;
+    background: rgba(255, 217, 102, .16);
+    color: #ffe599;
+    box-shadow: 0 0 18px rgba(255, 217, 102, .45);
+  }
+  .star-btn.starred .star-icon {
+    color: #ffd966;
+    text-shadow: 0 0 10px rgba(255, 217, 102, .9);
+    animation: starPop .5s cubic-bezier(.17,.89,.32,1.49);
+  }
+  @keyframes starPop {
+    0% { transform: scale(1) rotate(0deg); }
+    45% { transform: scale(1.5) rotate(-18deg); }
+    75% { transform: scale(0.95) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+/* ABOUT 左右並排：文案＋星星在左，GIF 在右 */
+  .about-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .about-main {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .about-star {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  .about-star-text {
+    margin: 0;
+    color: var(--dim);
+    font-size: .96rem;
+    letter-spacing: .04em;
+  }
+  .star-btn {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(57, 197, 187, .55);
+    background: rgba(10, 22, 42, .68);
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .star-btn:hover {
+    border-color: #ffd966;
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(255, 217, 102, .4);
+  }
+  .star-btn .star-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+    color: rgba(246, 251, 250, .75);
+    transition: color .2s ease;
+  }
+  .star-btn.starred {
+    border-color: #ffd966;
+    background: rgba(255, 217, 102, .16);
+    box-shadow: 0 0 18px rgba(255, 217, 102, .45);
+  }
+  .star-btn.starred .star-icon {
+    color: #ffd966;
+    text-shadow: 0 0 10px rgba(255, 217, 102, .9);
+    animation: starPop .5s cubic-bezier(.17,.89,.32,1.49);
+  }
+  @keyframes starPop {
+    0% { transform: scale(1) rotate(0deg); }
+    45% { transform: scale(1.5) rotate(-18deg); }
+    75% { transform: scale(0.95) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+
+/* ABOUT GIF：原始尺寸呈現，不加框架 */
+.about-gif-box {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.about-gif-box img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
 </style>
 </head>
 <body>
@@ -561,13 +709,26 @@ body.is-ready .section.in .section-inner { opacity: 1; transform: none; }
   <header class="section hero" id="home"></header>
 
 <section class="section" id="about">
-  <div class="section-inner about-text">
-    <h2 class="section-title">ABOUT</h2>
-    <p>我是 Kami。</p>
-    <p>紀錄興趣、學習的筆記。</p>
+  <div class="section-inner about-text about-layout">
+    <div class="about-main">
+      <h2 class="section-title">ABOUT</h2>
+      <p>我是 Kami。</p>
+      <p>紀錄興趣、學習的筆記。</p>
+
+      <div class="about-star">
+        <p class="about-star-text" id="aboutStarText">若覺得此網站對你有幫助，不妨送上顆星！</p>
+        <button class="star-btn" id="aboutStarBtn" type="button" aria-label="送出一顆星" aria-pressed="false">
+          <span class="star-icon" id="aboutStarIcon">☆</span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="about-gif-box" id="aboutGifBox" aria-label="ABOUT 動態 GIF">
+      <img src="image/101.gif" alt="ABOUT 動態 GIF"
+           onerror="document.getElementById('aboutGifBox').style.display='none';">
+    </aside>
   </div>
 </section>
-
 <section class="section" id="articles">
   <div class="section-inner">
     <h2 class="section-title">ARTICLES</h2>
@@ -739,7 +900,33 @@ document.querySelectorAll('a[href]').forEach((link) => {
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   renderParticles();
+// ABOUT 送星星按鈕（純狀態切換，不顯示計數）
+  const starBtn = document.getElementById('aboutStarBtn');
+  const starIcon = document.getElementById('aboutStarIcon');
+  const starText = document.getElementById('aboutStarText');
+
+  const starKey = 'kami_site_star';
+  let starred = localStorage.getItem(starKey) === '1';
+
+  function renderStar() {
+    starBtn.classList.toggle('starred', starred);
+    starBtn.setAttribute('aria-pressed', starred);
+    starIcon.textContent = starred ? '★' : '☆';
+    starText.textContent = starred
+      ? '謝謝你送的星星！女僕幫你收進星空囉～'
+      : '若覺得此網站對你有幫助，不妨送上顆星！';
+  }
+
+  starBtn.addEventListener('click', () => {
+    starred = !starred;
+    localStorage.setItem(starKey, starred ? '1' : '0');
+    renderStar();
+  });
+
+  renderStar();
 </script>
 
+</body>
+</html>
 </body>
 </html>
