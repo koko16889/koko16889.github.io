@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藍牙 Console 參數調整 | Kami 的小站</title>
+<style>
+  :root {
+    --ink: #f6fbfa;
+    --teal: #39c5bb;
+    --link: #8ff0e6;
+    --hover: #ffc2dc;
+    --dim: #c9dbe3;
+    --card: rgba(10, 22, 42, .72);
+    --line: rgba(57, 197, 187, .28);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.85;
+    background: url("image/poster.jpg") center / cover fixed no-repeat, #0a1220;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgba(8, 20, 40, .82);
+  }
+  a:focus-visible { outline: 3px solid var(--hover); outline-offset: 3px; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 6vw 5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--link);
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    transition: color .15s ease, transform .15s ease;
+  }
+  .back-link:hover {
+    color: var(--hover);
+    transform: translateX(-4px);
+  }
+
+  header {
+    border-bottom: 1px solid rgba(246, 251, 250, .18);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .tag {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #0a1220;
+    background: var(--teal);
+    padding: .15rem .7rem;
+    border-radius: 999px;
+    margin-bottom: .8rem;
+  }
+  h1 {
+    margin: 0 0 .6rem;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.25;
+    font-weight: 800;
+  }
+  .meta {
+    margin: 0;
+    font-size: .92rem;
+    color: var(--dim);
+  }
+
+  h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.35rem;
+    color: var(--teal);
+    border-left: 4px solid var(--teal);
+    padding-left: .75rem;
+  }
+  p { margin: 0 0 1rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    margin: 1.2rem 0;
+  }
+
+  ul, ol {
+    margin: .5rem 0 1rem;
+    padding-left: 1.4rem;
+  }
+  li { margin-bottom: .45rem; }
+
+  code {
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: .95em;
+    color: var(--hover);
+    background: rgba(255, 255, 255, .1);
+    padding: .15rem .45rem;
+    border-radius: 6px;
+  }
+
+  pre {
+    margin: 1rem 0;
+    padding: 1rem 1.2rem;
+    background: rgba(5, 10, 20, .88);
+    border: 1px solid rgba(246, 251, 250, .15);
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--link);
+  }
+
+  .step-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: .95rem;
+  }
+  .step-table th,
+  .step-table td {
+    border: 1px solid rgba(246, 251, 250, .16);
+    padding: .65rem .9rem;
+    text-align: left;
+  }
+  .step-table th {
+    background: rgba(57, 197, 187, .18);
+    color: var(--ink);
+  }
+  .note {
+    border-left: 4px solid var(--hover);
+    background: rgba(255, 194, 220, .08);
+    padding: .9rem 1.2rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+
+  /* 文章截圖樣式 */
+  .img-box {
+    margin: 1rem 0 1.2rem;
+    text-align: center;
+  }
+  .article-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid rgba(246, 251, 250, .18);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  }
+  .article-img.narrow {
+    max-width: 480px;
+  }
+  .img-caption {
+    margin-top: .45rem;
+    font-size: .86rem;
+    color: var(--dim);
+  }
+</style>
+</head>
+<body>
+
+<main class="container">
+  <a class="back-link" href="index.html">← 回首頁</a>
+
+  <header>
+    <span class="tag">筆記</span>
+    <h1>藍牙 Console 更改頻率（Baudrate）參數</h1>
+    <p class="meta">裝置型號：WF610Pro-koko ｜ 發布日期：2026-12-17</p>
+  </header>
+
+  <section>
+    <h2>一、事前確認與燈號說明</h2>
+    <div class="card">
+      <ul>
+        <li>開關位於藍牙 Console 側邊。</li>
+        <li><strong>閃爍綠燈</strong>：等待配對 / 連線中。</li>
+        <li><strong>恆亮綠燈</strong>：已成功連線。</li>
+        <li><strong>原廠預設 Baudrate（頻率參數）</strong>：<code>9600</code></li>
+      </ul>
+      <figure class="img-box">
+        <img class="article-img" src="image/5.png" alt="WAVARCL 藍牙 Console 外觀與指示燈標示" loading="lazy">
+        <figcaption class="img-caption">WAVARCL 藍牙 Console 電源開關、USB-C 充電孔、RS232 DB9 與燈號位置</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、配對藍牙並確認 COM 連接埠</h2>
+    <ol>
+      <li>
+        開啟電腦藍牙，將藍牙 Console（例如 <code>WF610Pro-koko</code>）與電腦完成配對。
+        <figure class="img-box">
+          <img class="article-img" src="image/1.png" alt="Windows 藍牙裝置已配對 WF610Pro-koko" loading="lazy">
+          <figcaption class="img-caption">確認「其他裝置」中已出現 WF610Pro-koko（已配對）</figcaption>
+        </figure>
+      </li>
+      <li>在 Windows「藍牙與裝置 → 裝置」頁面往下滑，點選「<strong>更多藍牙設定</strong>」。</li>
+      <li>
+        切換到「<strong>COM 連接埠</strong>」分頁，找到搜尋方向為「<strong>連出</strong>」的那一埠（本次範例為 <code>COM4</code>，名稱顯示 <code>WF610Pro-koko 'SPP Dev'</code>）。
+        <figure class="img-box">
+          <img class="article-img narrow" src="image/2.png" alt="藍牙設定 COM 連接埠連出 COM4" loading="lazy">
+          <figcaption class="img-caption">請選「連出」方向的 COM4（WF610Pro-koko 'SPP Dev'）</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>三、使用 MobaXterm 建立 Serial 連線</h2>
+    <div class="card">
+      <p>開啟 MobaXterm，選擇 <strong>Session → Serial</strong>，並依下表設定：</p>
+      <table class="step-table">
+        <tr>
+          <th>設定項目</th>
+          <th>設定值</th>
+        </tr>
+        <tr>
+          <td>Serial port</td>
+          <td><code>COM4</code>（依電腦實際分配的「連出」連接埠為準）</td>
+        </tr>
+        <tr>
+          <td>Speed (bps)</td>
+          <td><code>9600</code>（原廠預設）</td>
+        </tr>
+        <tr>
+          <td>Data bits / Stop bits / Parity</td>
+          <td><code>8</code> / <code>1</code> / <code>None</code></td>
+        </tr>
+        <tr>
+          <td>Flow control</td>
+          <td><code>Xon/Xoff</code></td>
+        </tr>
+      </table>
+      <figure class="img-box">
+        <img class="article-img" src="image/3.png" alt="MobaXterm Serial 連線設定畫面" loading="lazy">
+        <figcaption class="img-caption">MobaXterm Serial Session 設定範例</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、進入設定模式並修改參數</h2>
+    <div class="note">
+      <strong>小提醒：</strong>剛連入時畫面會是<strong>全黑的，不會自動跳出任何提示文字</strong>，這是正常的，直接照著下面的指令輸入即可。
+    </div>
+
+    <ol>
+      <li>直接輸入進入指令：
+        <pre>@wavar</pre>
+      </li>
+      <li>畫面出現 <code>usepass:</code> 後，輸入預設密碼（接著就會顯示裝置名稱）：
+        <pre>0000</pre>
+      </li>
+      <li>輸入指令打開設定選單（注意是 <code>bmsg</code> 不是 <code>bsmg</code>）：
+        <pre>bmsg</pre>
+      </li>
+      <li>輸入 <code>1</code> 進入 <strong>Baudrate（頻率）</strong> 修改頁面。</li>
+      <li>選擇要變更的頻率編號（例如要改成 <code>115200</code> 就輸入 <code>set8</code>；要改回 <code>9600</code> 則是 <code>set4</code>）：
+        <pre>set8</pre>
+      </li>
+      <li>最後輸入儲存指令，完成後即可直接斷線：
+        <pre>save</pre>
+      </li>
+    </ol>
+
+    <figure class="img-box">
+      <img class="article-img narrow" src="image/4.png" alt="終端機輸入 bmsg 與 set4 設定畫面" loading="lazy">
+      <figcaption class="img-caption">實際操作畫面：輸入 bmsg 進入選單，再選 1 與 setX 調整頻率</figcaption>
+    </figure>
+
+    <div class="card">
+      <p><strong>常用 Baudrate 對照表（部分）：</strong></p>
+      <table class="step-table">
+        <tr>
+          <th>指令</th>
+          <th>Baudrate</th>
+          <th>指令</th>
+          <th>Baudrate</th>
+        </tr>
+        <tr>
+          <td><code>set1</code></td><td>1200</td>
+          <td><code>set5</code></td><td>19200</td>
+        </tr>
+        <tr>
+          <td><code>set2</code></td><td>2400</td>
+          <td><code>set6</code></td><td>38400</td>
+        </tr>
+        <tr>
+          <td><code>set3</code></td><td>4800</td>
+          <td><code>set7</code></td><td>57600</td>
+        </tr>
+        <tr>
+          <td><code>set4</code></td><td>9600</td>
+          <td><code>set8</code></td><td>115200</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
