@@ -155,6 +155,8 @@
     color: var(--ink);
   }
 
+
+
   /* 文章截圖樣式 */
   .img-box {
     margin: 1rem 0 1.2rem;
@@ -177,6 +179,63 @@
     font-size: .86rem;
     color: var(--dim);
   }
+
+/* 文章底部可愛按讚按鈕 */
+  .like-wrap {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px dashed rgba(246, 251, 250, .18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+  }
+  .like-hint {
+    font-size: .88rem;
+    color: var(--dim);
+    margin: 0;
+  }
+  .like-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .65rem 1.4rem;
+    border-radius: 999px;
+    border: 2px solid rgba(57, 197, 187, .55);
+    background: rgba(10, 22, 42, .75);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .like-btn:hover {
+    border-color: var(--hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 111, 168, .35);
+  }
+  .like-btn .heart {
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform .25s cubic-bezier(.17,.89,.32,1.49);
+  }
+  .like-btn.liked {
+    border-color: #ff6fa8;
+    background: rgba(255, 111, 168, .16);
+    color: #ffc2dc;
+    box-shadow: 0 0 20px rgba(255, 111, 168, .42);
+  }
+  .like-btn.liked .heart {
+    animation: heartPop .45s cubic-bezier(.17,.89,.32,1.49);
+  }
+  @keyframes heartPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.45) rotate(-10deg); }
+    75% { transform: scale(0.95) rotate(6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
 </style>
 </head>
 <body>
@@ -318,7 +377,40 @@
       </table>
     </div>
   </section>
+
+<div class="like-wrap">
+    <p class="like-hint" id="likeHint">覺得這篇筆記有幫助嗎？點個讚鼓勵一下吧～</p>
+    <button class="like-btn" id="likeBtn" type="button" aria-pressed="false">
+      <span class="heart" id="likeHeart">🤍</span>
+    </button>
+  </div>
+
 </main>
+
+<script>
+  const likeBtn = document.getElementById('likeBtn');
+  const likeHeart = document.getElementById('likeHeart');
+  const likeHint = document.getElementById('likeHint');
+
+  // 用目前網址當作 key，之後別篇文章複製貼上也會分開計算
+  const storageKey = 'kami_like_' + location.pathname;
+  let liked = localStorage.getItem(storageKey) === '1';
+
+  function renderLike() {
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked);
+    likeHeart.textContent = liked ? '💖' : '🤍';
+    likeHint.textContent = liked ? '謝謝你的讚！女僕幫你記下來囉～' : '覺得這篇筆記有幫助嗎？點個讚鼓勵一下吧～';
+  }
+
+  likeBtn.addEventListener('click', () => {
+    liked = !liked;
+    localStorage.setItem(storageKey, liked ? '1' : '0');
+    renderLike();
+  });
+
+  renderLike();
+</script>
 
 </body>
 </html>
